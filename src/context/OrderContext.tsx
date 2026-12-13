@@ -16,7 +16,7 @@ export interface Order {
   status: OrderStatus;
   totalPrice: number;
   createdAt: Date;
-  estimatedTime: number;
+  estimatedTime: string;
 }
 
 interface OrderContextType {
@@ -39,7 +39,7 @@ export const OrderProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       orderNumber: `DO-${String(Math.floor(Math.random() * 9000) + 1000)}`,
       status: "received",
       createdAt: new Date(),
-      estimatedTime: orderData.orderType === "delivery" ? 45 : 25,
+      estimatedTime: orderData.orderType === "delivery" ? "45" : "5–10",
     };
     setOrders((prev) => [...prev, order]);
     setCurrentOrder(order);
